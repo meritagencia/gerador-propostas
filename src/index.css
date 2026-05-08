@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container temporário de exportação */
+#pdf-temp-container {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Regras rigorosas para a exportação do PDF */
+.pdf-export-mode {
+  width: 794px !important;
+  max-width: 794px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: white !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.pdf-export-mode .page-break {
+  width: 794px !important;
+  max-width: 794px !important;
+  height: 1123px !important;
+  min-height: 1123px !important;
+  max-height: 1123px !important;
+  margin: 0 !important;
+  padding: 80px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  page-break-after: always !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: white !important; }
+  .print-hidden { display: none !important; }
+  .page-break { 
+    page-break-after: always; 
+    border-radius: 0 !important; 
+    box-shadow: none !important; 
+    margin: 0 !important;
+    padding: 2.5cm !important;
+    height: 297mm !important;
+  }
+  .h-screen { height: auto !important; }
+  .overflow-y-auto { overflow: visible !important; height: auto !important; }
+}
