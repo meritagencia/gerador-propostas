@@ -30,7 +30,6 @@ import {
 
 const App = () => {
   const LOGOS_CLIENTES_URL = "https://lh3.googleusercontent.com/d/1WLXtVJISthUFNNoUIczndvVQiv4vwxB-";
-  const openaiKey = import.meta.env.VITE_OPENAI_API_KEY; 
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [isExporting, setIsExporting] = useState(false); // Estado para o botão de PDF
@@ -87,6 +86,20 @@ const App = () => {
   const callAI = async (prompt) => {
     setIsGenerating(true);
     try {
+      let openaiKey = window.localStorage.getItem('altaoffice_openai_key') || '';
+
+      if (!openaiKey) {
+        openaiKey = window.prompt('Cole sua chave da OpenAI para gerar o texto com IA:')?.trim() || '';
+
+        if (openaiKey) {
+          window.localStorage.setItem('altaoffice_openai_key', openaiKey);
+        }
+      }
+
+      if (!openaiKey) {
+        throw new Error('Chave da OpenAI nao informada.');
+      }
+
       const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { 
